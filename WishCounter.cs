@@ -1,9 +1,16 @@
 static class WishCounter
 {
-    // Условие: README.md, пункт 4.
+    // Сколько раз встретилось каждое пожелание: ключ — подарок, значение — количество.
     public static Dictionary<string, int> CountWishes(List<string> wishes)
     {
-        // TODO: напишите решение здесь
-        return new Dictionary<string, int>();
+        Dictionary<string, int> counts = new Dictionary<string, int>();
+        foreach (string wish in wishes)
+        {
+            if (counts.ContainsKey(wish))
+                counts[wish]++;
+            else
+                counts[wish] = 1;
+        }
+        return counts;
     }
 }
